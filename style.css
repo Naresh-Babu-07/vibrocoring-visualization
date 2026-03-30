@@ -1,0 +1,63 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+#map {
+  position: absolute;
+  inset: 0;
+}
+
+#playback-bar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20,20,20,0.85);
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: flex;
+  gap: 10px;
+  color: white;
+  z-index: 10;
+}
+
+#timeSlider {
+  width: 300px;
+}
+
+#vc-panel {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 250px;
+  max-height: 70vh;
+  background: rgba(20, 20, 20, 0.9);
+  color: white;
+  padding: 15px;
+  border-radius: 8px;
+  z-index: 20;
+  overflow-y: auto;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+#vc-list .vc-item {
+  padding: 10px;
+  margin-bottom: 5px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+  font-size: 13px;
+}
+
+#vc-list .vc-item:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+#vc-list .vc-item.active {
+  border-left: 4px solid #00ff00;
+  background: rgba(0, 255, 0, 0.1);
+}
+
