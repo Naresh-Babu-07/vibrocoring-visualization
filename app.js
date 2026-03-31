@@ -9,7 +9,18 @@ let selectedVCIndex = null;
 let routeData = [];
 let vcData = [];
 let currentIndex = 0;
+
 let timer = null;
+
+function toDegreesMinutes(coord, isLat) {
+  const absolute = Math.abs(coord);
+  const degrees = Math.floor(absolute);
+  const minutes = ((absolute - degrees) * 60).toFixed(2);
+  const direction = isLat ? (coord >= 0 ? "N" : "S") : (coord >= 0 ? "E" : "W");
+  return `${degrees}° ${minutes} ${direction}`;
+}
+
+
 
 const map = new mapboxgl.Map({
   container: "map",
@@ -27,6 +38,25 @@ const currentTime = document.getElementById("currentTime");
 // Note: mapStyleSelect is no longer needed but kept to avoid console errors if it exists in HTML
 const mapStyleSelect = document.getElementById("mapStyle");
 const vcListContainer = document.getElementById("vc-list");
+
+const coordsDisplay = document.createElement("div");
+
+Object.assign(coordsDisplay.style, {
+  position: "absolute",
+  bottom: "20px",
+  right: "20px",
+  background: "rgba(20, 20, 20, 0.85)",
+  color: "white",
+  padding: "10px 14px",
+  borderRadius: "6px",
+  fontSize: "13px",
+  fontFamily: "monospace",
+  zIndex: 1000,
+  textAlign: "right",
+  border: "1px solid rgba(255,255,255,0.2)"
+});
+
+document.body.appendChild(coordsDisplay)
 
 // ---------------- HELPERS ----------------
 
@@ -215,6 +245,16 @@ playBtn.onclick = () => {
   };
   run();
 };
+
+map.on("mousemove", (e) => {
+  coordsDisplay.innerHTML = `
+    ${toDegreesMinutes(e.lngLat.lat, true)}<br>
+    ${toDegreesMinutes(e.lngLat.lng, false)}<br>
+    <span style="opacity:0.7;font-size:11px">
+      (${e.lngLat.lat.toFixed(6)}, ${e.lngLat.lng.toFixed(6)})
+    </span>
+  `;
+});
 
 pauseBtn.onclick = () => clearTimeout(timer);
 timeSlider.oninput = e => { currentIndex = Number(e.target.value); update(); };
